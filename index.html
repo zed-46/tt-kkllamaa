@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZIR MISINNN???</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+        }
+        h2 {
+            font-size: 40px;
+            text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 40px #ffffff, 0 0 80px #aa00ff;
+            transition: all 1s;
+        }
+        h2.pink {
+            color: pink;
+            font-size: 60px;
+        }
+
+        .button-33, .red-button {
+            font-size: 24px;
+        }
+        .button-33 {
+            background-color: #c2fbd7;
+            border-radius: 100px;
+            box-shadow: rgba(44, 187, 99, .2) 0 -25px 18px -14px inset,
+                        rgba(44, 187, 99, .15) 0 1px 2px,
+                        rgba(44, 187, 99, .15) 0 2px 4px,
+                        rgba(44, 187, 99, .15) 0 4px 8px,
+                        rgba(44, 187, 99, .15) 0 8px 16px,
+                        rgba(44, 187, 99, .15) 0 16px 32px;
+            color: green;
+            cursor: pointer;
+            display: inline-block;
+            padding: 10px 30px;
+            border: 0;
+            transition: all 250ms;
+        }
+        .button-33:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+
+        .red-button {
+            background-color: #ff6666;
+            border-radius: 100px;
+            padding: 10px 30px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+        }
+
+        /* KAÇMA ALANI (SINIRLI KARE) */
+        #runaway-area {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            margin: 0 auto;
+            border: 2px dashed #ffffff55;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .emoji-emoji {
+            position: absolute;
+            display: inline-block;
+            pointer-events: none;
+            font-size: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h2>bir kahve ısmarlasam 40 yıl hatrı olurmu???
+        </h2>
+
+        <button class="button-33" id="yes-btn">EVET</button>
+
+        <div id="runaway-area">
+            <button class="red-button" id="runaway-btn">HAYIR</button>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        const yesButton = document.getElementById("yes-btn");
+        const runawayButton = document.getElementById("runaway-btn");
+        const runawayArea = document.getElementById("runaway-area");
+
+        // EMOJİ YAĞMURU
+        const createEmoji = () => {
+            const emojis = ["💗", "⭐", "🫀", "💘"];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const newEmoji = document.createElement("span");
+            newEmoji.classList.add("emoji-emoji");
+            newEmoji.innerHTML = emoji;
+
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            newEmoji.style.left = `${x}px`;
+            newEmoji.style.top = `${y}px`;
+            document.body.appendChild(newEmoji);
+
+            anime({
+                targets: newEmoji,
+                translateY: -200,
+                opacity: 0,
+                duration: 2000,
+                easing: "easeOutQuad",
+                complete: () => newEmoji.remove()
+            });
+        };
+
+        // BUTON HAREKET ALANI SINIRLI
+        const moveRunawayButton = () => {
+            const areaRect = runawayArea.getBoundingClientRect();
+
+            const maxLeft = areaRect.width - runawayButton.offsetWidth;
+            const maxTop = areaRect.height - runawayButton.offsetHeight;
+
+            const left = Math.random() * maxLeft;
+            const top = Math.random() * maxTop;
+
+            anime({
+                targets: runawayButton,
+                left: `${left}px`,
+                top: `${top}px`,
+                duration: 400,
+                easing: "easeOutCirc"
+            });
+        };
+
+        // HAYIR HOVER / TIKLAMA
+        ["mouseover", "click"].forEach(type => {
+            runawayButton.addEventListener(type, moveRunawayButton);
+        });
+
+        // muahhh BUTONU
+        muaahhhhButton.addEventListener("click", () => {
+            for (let i = 0; i < 80; i++) createEmoji();
+
+            runawayButton.style.display = "none";
+
+            const h2 = document.querySelector("h2");
+            h2.innerHTML = "Seni Seviyorum ❤️";
+            h2.classList.add("pink");
+
+            document.body.style.backgroundColor = "#770737";
+        });
+    </script>
+</body>
+</html>
+
